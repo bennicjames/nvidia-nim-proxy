@@ -42,8 +42,8 @@ const MODEL_MAPPING = {
 
   // --- Mistral (free endpoints) ---
   'kimi-k3':  'moonshotai/kimi-k3',
-  'kimi-k3':   'moonshotai/kimi-k3',
-  'moonshotai/kimi-k3':      'moonshotai/kimi-k3',
+  'kimi pro':   'moonshotai/kimi-k3.1-pro',
+  'moonshotai/kimi-k3':      'moonshotai/kimi-k3.1-pro',
 
   // --- GLM (Z.ai, free endpoint) ---
   'glm-fast':   'z-ai/glm-5.3-flash',
@@ -111,7 +111,7 @@ const THINKING_MODELS = [
   'nvidia/llama-3.1-nemotron-ultra-253b-v1',
   'nvidia/nemotron-3-super-120b-a12b',
   'qwen/qwen3.5-122b-a10b',
-  'moonshotai/kimi-k3',
+  'moonshotai/kimi-k3.1-pro',
   'moonshotai/kimi-k3',
   'z-ai/glm-5.3-flash',
   'z-ai/glm-5.3',
@@ -214,7 +214,7 @@ app.post('/v1/chat/completions', async (req, res) => {
         } else if (modelLower.includes('claude') || modelLower.includes('gemini') || modelLower.includes('70b')) {
           nimModel = 'deepseek-ai/deepseek-v4-flash-0731';
         } else {
-          nimModel = 'moonshotai/kimi-k3'; // Free endpoint default
+          nimModel = 'moonshotai/kimi-k3.1-pro'; // Free endpoint default
         }
       }
     }
